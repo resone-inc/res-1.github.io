@@ -478,3 +478,7 @@ html{scroll-padding-top:96px}
 .gift span{display:block;font-size:var(--fs-small);line-height:1.8;margin-top:4px}
 @media(max-width:359px){.gift{grid-template-columns:84px 1fr;gap:14px}.gift img{width:84px}}
 .line-box .gift{border-bottom:0;padding-bottom:4px}
+
+/* よくあるご質問：閉じる途中の表示 */
+.qa details[open].closing summary::after{background:linear-gradient(var(--navy),var(--navy)) center/14px 1.5px no-repeat,linear-gradient(var(--navy),var(--navy)) center/1.5px 14px no-repeat}
+.qa details.closing p{opacity:0;transition:opacity .18s}

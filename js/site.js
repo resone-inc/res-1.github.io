@@ -53,6 +53,39 @@
       upd();
     }
   }
+  // よくあるご質問：開閉をなめらかに
+  (function(){
+    var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var list=d.querySelectorAll('.qa details');
+    if(rm||!list.length||!Element.prototype.animate)return;
+    Array.prototype.forEach.call(list,function(el){
+      var sm=el.querySelector('summary'),an=null,closing=false;
+      if(!sm)return;
+      el.style.overflow='hidden';
+      function closedH(){return sm.offsetHeight+(el.offsetHeight-el.clientHeight)}
+      function run(from,to,done){
+        if(an){an.cancel()}
+        el.style.height=from+'px';
+        var a=el.animate({height:[from+'px',to+'px']},{duration:Math.min(420,220+Math.abs(to-from)*.5),easing:'cubic-bezier(.3,.1,.2,1)'});
+        an=a;
+        a.onfinish=function(){if(an!==a)return;an=null;el.style.height='';done&&done()};
+        a.oncancel=function(){if(an===a){an=null}};
+      }
+      sm.addEventListener('click',function(e){
+        e.preventDefault();
+        var from=el.offsetHeight;
+        if(el.open&&!closing){
+          closing=true;el.classList.add('closing');
+          run(from,closedH(),function(){el.open=false;closing=false;el.classList.remove('closing')});
+        }else{
+          closing=false;el.classList.remove('closing');
+          el.open=true;el.style.height='';
+          var to=el.offsetHeight;
+          run(from,to);
+        }
+      });
+    });
+  })();
   // ページを開いたときは先頭から
   try{history.scrollRestoration='manual'}catch(e){}
   addEventListener('pageshow',function(){if(!location.hash){scrollTo(0,0)}});
