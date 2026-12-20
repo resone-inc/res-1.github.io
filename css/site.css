@@ -110,7 +110,7 @@ img{max-width:100%;display:block;height:auto}
 .body .intro{font-size:var(--fs-lead);line-height:1.8;font-weight:500;color:var(--navy);margin-bottom:20px}
 @media(max-width:800px){
   .sec .in{grid-template-columns:1fr;gap:24px}
-  .sec h2{position:relative;padding-bottom:14px;border-bottom:2px solid var(--navy);display:inline-block}
+  .sec h2{position:relative;top:auto;padding-bottom:14px;border-bottom:2px solid var(--navy);display:inline-block}
   .sec h2::after{position:absolute;left:0;bottom:-2px;margin:0}
 }
 
