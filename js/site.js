@@ -35,6 +35,17 @@
       once.observe(dg);
     }
   }
+  // 長い記事：目次へ戻るボタン
+  var toc=d.querySelector('.doc .toc');
+  if(toc&&('IntersectionObserver' in window)){
+    var tw=d.createElement('div'),tb=d.createElement('button');
+    tw.className='totoc';tb.type='button';tb.textContent='目次';tb.setAttribute('aria-label','目次へ戻る');
+    tw.appendChild(tb);d.body.appendChild(tw);
+    var tp=false,tf=false,tu=function(){tw.classList.toggle('is-on',tp&&!tf)},tft=d.querySelector('.ft');
+    new IntersectionObserver(function(es){var e=es[0];tp=!e.isIntersecting&&e.boundingClientRect.bottom<0;tu()}).observe(toc);
+    if(tft){new IntersectionObserver(function(es){tf=es[0].isIntersecting;tu()}).observe(tft)}
+    tb.addEventListener('click',function(){var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;toc.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})});
+  }
   // スマホ下部の固定ボタン：冒頭を過ぎたら出し、相談の案内が見えている間は隠す
   var dock=d.querySelector('.cta-bar');
   if(dock){

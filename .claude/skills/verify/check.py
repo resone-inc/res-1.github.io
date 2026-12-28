@@ -100,6 +100,13 @@ for p in ("service.html", "faq.html"):
     if got != FIXED_RELATED:
         bad(f"{p}: 関連するコラムが固定の3本ではない（現在 {got}）")
 
+# コラムの最後の「関連するコラム」は3本。自分自身と重複は不可
+for p in columns:
+    m = re.search(r'<div class="rel">(.*?)</div>', read(p), re.S)
+    got = re.findall(r'href="(column-[^"]+\.html)"', m.group(1)) if m else []
+    if len(got) != 3 or len(set(got)) != 3 or p in got:
+        bad(f"{p}: 記事の最後の関連するコラムが3本ではない（現在 {got}）")
+
 # 5. コラムに保険会社名を書かない
 CARRIERS = ["あいおい", "東京海上", "あんしん生命", "はなさく", "アクサ", "日本生命", "メットライフ"]
 for c in columns:

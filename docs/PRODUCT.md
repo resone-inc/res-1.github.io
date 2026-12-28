@@ -33,5 +33,8 @@
    - column-kyosai-chofuku.html
    - column-shobo-hoken-erabikata.html
    - column-jutaku-loan.html
-6. sitemap.xml と llms.txt に足す
-7. verify を実行する
+6. 新しい記事の最後（LINEの案内のあと）に「関連するコラム」を3本入れる。書き方は既存の記事の `<div class="rel">` と同じ。内容が近い記事を選ぶ。自分自身は入れない
+   - 既存の記事の3本を新しい記事に入れ替えるかどうかは任意
+   - 「目次」へ戻るボタンは js/site.js が自動で出す。記事には何も足さない
+7. sitemap.xml と llms.txt に足す
+8. verify を実行する
