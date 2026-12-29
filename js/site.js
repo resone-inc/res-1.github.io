@@ -35,6 +35,14 @@
       once.observe(dg);
     }
   }
+  // トップページ：写真をスクロールに合わせてずらす
+  if(d.documentElement.classList.contains('mv')){
+    var pb=d.querySelector('.fv-bg'),bd=d.querySelector('.band img'),tk=false;
+    var par=function(){tk=false;var vh=window.innerHeight;
+      if(pb){var y=window.pageYOffset;if(y<vh*1.2){pb.style.setProperty('--py',(y*.22).toFixed(1)+'px')}}
+      if(bd){var r=bd.parentNode.getBoundingClientRect();if(r.bottom>0&&r.top<vh){bd.style.setProperty('--py',(((r.top+r.height/2-vh/2)/vh)*r.height*-.28).toFixed(1)+'px')}}};
+    window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(par)}},{passive:true});par();
+  }
   // 長い記事：目次へ戻るボタン
   var toc=d.querySelector('.doc .toc');
   if(toc&&('IntersectionObserver' in window)){
