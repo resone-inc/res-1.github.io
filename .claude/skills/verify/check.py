@@ -91,6 +91,9 @@ m = re.search(r'<section class="sec" id="column">(.*?)</section>', top, re.S)
 top_cols = re.findall(r'href="(column-[^"]+\.html)"', m.group(1)) if m else []
 if top_cols != by_new[:3]:
     bad(f"index.html: コラム欄が最新3本ではない（現在 {top_cols}／正しくは {by_new[:3]}）")
+cards = re.findall(r'<li><a href="column-[^"]+"><time[^>]*>[^<]+</time><b>.+?</b><span>[^<]+</span></a></li>', m.group(1) if m else "")
+if len(cards) != 3:
+    bad(f"index.html: コラム欄のカードは、日付・題名・説明文のそろった3本にする（現在 {len(cards)} 本）")
 m = re.search(r'<section class="news.*?</section>', top, re.S)
 if m and re.search(r"column-|コラム", m.group(0)):
     bad("index.html: お知らせ欄にコラムの行がある")

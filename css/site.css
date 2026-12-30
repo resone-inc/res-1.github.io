@@ -556,3 +556,25 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 .mv .col-list.rv li:nth-child(2),.mv .qa.rv details:nth-child(2){transition-delay:.1s}
 .mv .col-list.rv li:nth-child(3),.mv .qa.rv details:nth-child(3){transition-delay:.2s}
 .mv .qa.rv details:nth-child(4){transition-delay:.3s}
+
+/* トップのコラム欄：横に送るカード */
+.col-sw{list-style:none;padding:0 var(--gutter) 6px;margin:0 calc(var(--gutter)*-1);display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.col-sw::-webkit-scrollbar{display:none}
+.col-sw li{flex:0 0 78%;scroll-snap-align:start;scroll-margin-left:var(--gutter)}
+.col-sw a{display:flex;flex-direction:column;height:100%;background:var(--bg-2);border-top:3px solid var(--navy);padding:22px 20px 24px;text-decoration:none;transition:background .2s,transform .2s}
+.col-sw a:hover{background:#eceeea}
+.col-sw a:active{background:#eceeea;transform:scale(.985)}
+.col-sw a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.col-sw time{color:var(--muted);font-size:var(--fs-small);font-variant-numeric:tabular-nums}
+.col-sw b{font-family:var(--mincho);font-weight:600;font-size:1.2rem;line-height:1.6;letter-spacing:.04em;color:var(--navy);margin:8px 0 10px;word-break:keep-all;overflow-wrap:anywhere}
+.col-sw span{font-size:var(--fs-small);line-height:1.85;color:var(--fg)}
+.col-sw a::after{content:"読む →";margin-top:auto;padding-top:16px;font-size:var(--fs-small);font-weight:700;letter-spacing:.1em;color:var(--navy)}
+.col-dots{display:flex;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.col-dots li{width:22px;height:3px;background:var(--line);transition:background .3s,width .3s}
+.col-dots li.on{background:var(--navy);width:38px}
+@media(min-width:1021px){.col-sw{overflow:visible;margin:0;padding:0;gap:20px}.col-sw li{flex:1 1 0}.col-dots{display:none}}
+.mv .col-sw.rv li{opacity:0;transform:translateX(48px);transition:opacity .7s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+.mv .col-sw.rv.is-in li{opacity:1;transform:none}
+.mv .col-sw.rv li:nth-child(2){transition-delay:.12s}
+.mv .col-sw.rv li:nth-child(3){transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){.col-sw a,.col-dots li{transition:none}.col-sw a:active{transform:none}}

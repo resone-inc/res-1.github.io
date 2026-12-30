@@ -43,6 +43,14 @@
       if(bd){var r=bd.parentNode.getBoundingClientRect();if(r.bottom>0&&r.top<vh){bd.style.setProperty('--py',(((r.top+r.height/2-vh/2)/vh)*r.height*-.28).toFixed(1)+'px')}}};
     window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(par)}},{passive:true});par();
   }
+  // トップのコラム欄：横に送ったとき、下の目印を切り替える
+  var colSw=d.querySelector('.col-sw'),colDots=d.querySelectorAll('.col-dots li');
+  if(colSw&&colDots.length){
+    var colTick=false;
+    colSw.addEventListener('scroll',function(){if(colTick)return;colTick=true;requestAnimationFrame(function(){colTick=false;
+      var f=colSw.querySelector('li'),w=f?f.offsetWidth+14:1,i=Math.max(0,Math.min(colDots.length-1,Math.round(colSw.scrollLeft/w)));
+      for(var k=0;k<colDots.length;k++){colDots[k].className=k===i?'on':''}})},{passive:true});
+  }
   // 長い記事：目次へ戻るボタン
   var toc=d.querySelector('.doc .toc');
   if(toc&&('IntersectionObserver' in window)){
