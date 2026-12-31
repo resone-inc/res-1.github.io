@@ -51,6 +51,22 @@
       var f=colSw.querySelector('li'),w=f?f.offsetWidth+14:1,i=Math.max(0,Math.min(colDots.length-1,Math.round(colSw.scrollLeft/w)));
       for(var k=0;k<colDots.length;k++){colDots[k].className=k===i?'on':''}})},{passive:true});
   }
+  // 採用ページ：スクロールに合わせて一覧を進める、チェック、流れの線
+  (function(){
+    var rw=d.getElementById('rcWork');if(!rw)return;
+    var rpin=rw.querySelector('.rc-pin'),rno=d.getElementById('rcNo'),rbar=d.getElementById('rcBar'),rfl=d.getElementById('rcFlow'),rt=false;
+    var rup=function(){rt=false;var r=rw.getBoundingClientRect(),vh=window.innerHeight,p=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height-vh)));
+      if(r.top<vh*.7){var s=p<.22?1:p<.48?2:p<.74?3:4;if(rpin.getAttribute('data-s')!=s){rpin.setAttribute('data-s',s);if(rno)rno.textContent=s}}
+      if(rbar)rbar.style.setProperty('--p',p.toFixed(3));
+      if(rfl){var f=rfl.getBoundingClientRect(),fp=Math.max(0,Math.min(1,(vh*.72-f.top)/Math.max(1,f.height))),li=rfl.children;rfl.style.setProperty('--fp',fp.toFixed(3));
+        for(var i=0;i<li.length;i++){li[i].classList.toggle('on',fp>=i/li.length+.02)}}};
+    window.addEventListener('scroll',function(){if(!rt){rt=true;requestAnimationFrame(rup)}},{passive:true});
+    window.addEventListener('resize',rup);rup();
+    var rck=d.getElementById('rcCk'),rtalk=d.getElementById('rcTalk');
+    if(rck&&rtalk){var rbs=rck.querySelectorAll('button');
+      for(var k=0;k<rbs.length;k++){rbs[k].addEventListener('click',function(){var on=this.getAttribute('aria-pressed')==='true';this.setAttribute('aria-pressed',on?'false':'true');
+        rtalk.classList.toggle('on',rck.querySelectorAll('[aria-pressed="true"]').length===rbs.length)})}}
+  })();
   // 長い記事：目次へ戻るボタン
   var toc=d.querySelector('.doc .toc');
   if(toc&&('IntersectionObserver' in window)){
