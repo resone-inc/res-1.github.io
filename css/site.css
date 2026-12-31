@@ -646,21 +646,24 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 .rc-after{margin:0 0 clamp(56px,12vw,88px);line-height:2.1;word-break:keep-all;overflow-wrap:anywhere}
 .rc-h2{font-family:var(--mincho);font-weight:600;font-size:clamp(1.5rem,6vw,2.1rem);line-height:1.6;letter-spacing:.06em;color:var(--navy);margin:0 0 30px;word-break:keep-all;overflow-wrap:anywhere}
 .rc-ck{list-style:none;margin:0;padding:0;border-top:2px solid var(--navy)}
-.rc-ck button{-webkit-appearance:none;appearance:none;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;font:inherit;color:inherit;text-align:left;box-sizing:border-box;display:flex;gap:16px;align-items:flex-start;width:100%;padding:22px 0;cursor:pointer;font-size:1.05rem;line-height:1.8;transition:color .3s,background .2s}
-.rc-ck button span{word-break:keep-all;overflow-wrap:anywhere}
+.rc-ck li{display:flex;gap:16px;align-items:flex-start;padding:22px 0;border-bottom:1px solid var(--line);font-size:1.05rem;line-height:1.8;color:var(--navy);font-weight:700}
+.rc-ck li span{word-break:keep-all;overflow-wrap:anywhere}
 .rc-ck svg{flex:0 0 30px;width:30px;height:30px;margin-top:2px}
-.rc-ck rect{fill:none;stroke:var(--navy);stroke-width:1.5;transition:fill .3s}
-.rc-ck path{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:26;stroke-dashoffset:26;transition:stroke-dashoffset .45s cubic-bezier(.22,1,.36,1) .1s}
-.rc-ck button[aria-pressed="true"]{color:var(--navy);font-weight:700}
-.rc-ck button[aria-pressed="true"] rect{fill:var(--navy)}
-.rc-ck button[aria-pressed="true"] path{stroke-dashoffset:0}
-.rc-ck button:active{background:var(--bg-2)}
-.rc-ck button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rc-ck rect{fill:var(--navy);stroke:var(--navy);stroke-width:1.5}
+.rc-ck path{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:26;stroke-dashoffset:0}
+.js .rc-ck li{color:var(--fg);font-weight:400;transition:color .3s}
+.js .rc-ck rect{fill:none;transition:fill .3s}
+.js .rc-ck path{stroke-dashoffset:26;transition:stroke-dashoffset .45s cubic-bezier(.22,1,.36,1) .1s}
+.js .rc-ck li.on{color:var(--navy);font-weight:700}
+.js .rc-ck li.on rect{fill:var(--navy)}
+.js .rc-ck li.on path{stroke-dashoffset:0}
 .rc-ckn{font-size:var(--fs-small);color:var(--muted);margin:16px 0 0;line-height:1.9}
-.rc-talk{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.22,1,.36,1)}
-.rc-talk>div{overflow:hidden;visibility:hidden;transition:visibility 0s .7s}
-.rc-talk.on{grid-template-rows:1fr}
-.rc-talk.on>div{visibility:visible;transition:visibility 0s}
+.rc-talk{display:grid;grid-template-rows:1fr}
+.rc-talk>div{overflow:hidden}
+.js .rc-talk{grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.22,1,.36,1)}
+.js .rc-talk>div{visibility:hidden;transition:visibility 0s .7s}
+.js .rc-talk.on{grid-template-rows:1fr}
+.js .rc-talk.on>div{visibility:visible;transition:visibility 0s}
 .rc-talk p{font-family:var(--mincho);font-weight:600;font-size:clamp(1.4rem,5.6vw,1.9rem);color:var(--navy);letter-spacing:.06em;margin:36px 0 18px;word-break:keep-all;overflow-wrap:anywhere}
 .rc dl.rq{margin:0;border-top:2px solid var(--navy)}
 .rc dl.rq div{display:grid;grid-template-columns:6.5em 1fr;gap:6px 14px;padding:18px 0;border-bottom:1px solid var(--line)}
