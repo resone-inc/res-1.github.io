@@ -558,13 +558,13 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 .mv .qa.rv details:nth-child(4){transition-delay:.3s}
 
 /* トップのコラム欄：横に送るカード */
-.col-sw{list-style:none;padding:0 var(--gutter) 6px;margin:0 calc(var(--gutter)*-1);display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.col-sw{list-style:none;padding:0 var(--gutter) 6px;margin:0 calc(var(--gutter)*-1);display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .col-sw::-webkit-scrollbar{display:none}
 .col-sw li{flex:0 0 78%;scroll-snap-align:start;scroll-margin-left:var(--gutter)}
 .col-sw a{display:flex;flex-direction:column;height:100%;background:var(--bg-2);border-top:3px solid var(--navy);padding:22px 20px 24px;text-decoration:none;transition:background .2s,transform .2s}
 .col-sw a:hover{background:#eceeea}
 .col-sw a:active{background:#eceeea;transform:scale(.985)}
-.col-sw a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.col-sw a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .col-sw time{color:var(--muted);font-size:var(--fs-small);font-variant-numeric:tabular-nums}
 .col-sw b{font-family:var(--mincho);font-weight:600;font-size:1.2rem;line-height:1.6;letter-spacing:.04em;color:var(--navy);margin:8px 0 10px;word-break:keep-all;overflow-wrap:anywhere}
 .col-sw span{font-size:var(--fs-small);line-height:1.85;color:var(--fg)}
@@ -573,10 +573,12 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 .col-dots li{width:22px;height:3px;background:var(--line);transition:background .3s,width .3s}
 .col-dots li.on{background:var(--navy);width:38px}
 @media(min-width:1021px){.col-sw{overflow:visible;margin:0;padding:0;gap:20px}.col-sw li{flex:1 1 0}.col-dots{display:none}}
-.mv .col-sw.rv li{opacity:0;transform:translateX(48px);transition:opacity .7s ease,transform .9s cubic-bezier(.22,1,.36,1)}
-.mv .col-sw.rv.is-in li{opacity:1;transform:none}
-.mv .col-sw.rv li:nth-child(2){transition-delay:.12s}
-.mv .col-sw.rv li:nth-child(3){transition-delay:.24s}
+/* カードの現れ方。枠（li）は動かさず、中のカードだけを枠の内側で動かす。枠を動かすと横送りの位置がずれて、縦スクロールが引っかかる */
+.mv .col-sw.rv li{overflow:hidden}
+.mv .col-sw.rv a{opacity:0;translate:48px 0;transition:opacity .7s ease,translate .9s cubic-bezier(.22,1,.36,1),background .2s,transform .2s}
+.mv .col-sw.rv.is-in a{opacity:1;translate:0 0}
+.mv .col-sw.rv li:nth-child(2) a{transition-delay:.12s,.12s,0s,0s}
+.mv .col-sw.rv li:nth-child(3) a{transition-delay:.24s,.24s,0s,0s}
 @media(prefers-reduced-motion:reduce){.col-sw a,.col-dots li{transition:none}.col-sw a:active{transform:none}}
 
 /* 採用ページ */
